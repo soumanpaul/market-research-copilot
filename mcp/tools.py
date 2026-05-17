@@ -1,0 +1,62 @@
+"""MCP tool definitions for market research."""
+
+from typing import Any, Dict, List
+
+# Tool definitions following MCP specification
+MARKET_RESEARCH_TOOLS = [
+    {
+        "name": "analyze_market",
+        "description": "Analyze market trends and generate insights",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "market": {
+                    "type": "string",
+                    "description": "Market name or industry to analyze"
+                }
+            },
+            "required": ["market"]
+        }
+    },
+    {
+        "name": "get_competitors",
+        "description": "Gather competitive intelligence",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "company": {
+                    "type": "string",
+                    "description": "Company or market to research"
+                }
+            },
+            "required": ["company"]
+        }
+    },
+    {
+        "name": "synthesize_insights",
+        "description": "Generate AI-powered insights from research data",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Research query or topic"
+                }
+            },
+            "required": ["query"]
+        }
+    }
+]
+
+
+def get_tool_by_name(name: str) -> Dict[str, Any]:
+    """Get tool definition by name."""
+    for tool in MARKET_RESEARCH_TOOLS:
+        if tool["name"] == name:
+            return tool
+    raise ValueError(f"Tool {name} not found")
+
+
+def list_tools() -> List[Dict[str, Any]]:
+    """List all available tools."""
+    return MARKET_RESEARCH_TOOLS
