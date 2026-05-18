@@ -14,6 +14,10 @@ class Config:
     
     # API Keys
     anthropic_api_key: str = os.getenv("ANTHROPIC_API_KEY", "")
+    alpha_vantage_api_key: str = os.getenv("ALPHA_VANTAGE_API_KEY", "")
+    
+    # Database
+    database_url: str = os.getenv("DATABASE_URL", "sqlite:///./data/market_research.db")
     
     # Server
     mcp_host: str = os.getenv("MCP_HOST", "localhost")
@@ -34,11 +38,14 @@ class Config:
     # Features
     enable_caching: bool = os.getenv("ENABLE_CACHING", "True").lower() == "true"
     enable_async_processing: bool = os.getenv("ENABLE_ASYNC_PROCESSING", "True").lower() == "true"
+    enable_authentication: bool = os.getenv("ENABLE_AUTHENTICATION", "True").lower() == "true"
     
     def validate(self) -> bool:
         """Validate configuration."""
         if not self.anthropic_api_key:
             raise ValueError("ANTHROPIC_API_KEY is required")
+        if not self.database_url:
+            raise ValueError("DATABASE_URL is required")
         return True
 
 
