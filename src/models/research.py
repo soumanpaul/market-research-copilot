@@ -51,3 +51,19 @@ class ResearchReport:
             self.competitors = []
         if self.created_at is None:
             self.created_at = datetime.now()
+
+
+@dataclass
+class OpportunityScore:
+    """Market opportunity scoring result."""
+    market: str
+    score: float
+    rating: str
+    drivers: List[str]
+    risks: List[str]
+    recommendation: str
+    created_at: datetime = None
+
+    def __post_init__(self):
+        if self.created_at is None:
+            self.created_at = datetime.now()

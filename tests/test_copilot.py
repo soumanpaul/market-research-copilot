@@ -1,14 +1,18 @@
 """Test the copilot module."""
 
 import pytest
-import asyncio
 from src.copilot import MarketResearchCopilot
 from src.research.analyzer import MarketAnalyzer
+from src.utils.config import reset_config
+from src.utils.exceptions import AnalysisError
+from mcp.tools import get_tool_by_name
 
 
 @pytest.fixture
-def copilot():
+def copilot(monkeypatch):
     """Fixture for copilot instance."""
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    reset_config()
     return MarketResearchCopilot()
 
 
@@ -43,6 +47,37 @@ async def test_competitor_lookup(analyzer):
 
 
 @pytest.mark.asyncio
+async def test_market_opportunity_scoring(analyzer):
+    """Test market opportunity scoring."""
+    result = await analyzer.score_market_opportunity(
+        market="AI Safety",
+        market_size=2_000_000_000,
+        growth_rate=25,
+        competition_level="medium",
+    )
+
+    assert result["market"] == "AI Safety"
+    assert result["score"] == 78.5
+    assert result["rating"] == "strong"
+    assert result["inputs"]["competition_level"] == "medium"
+    assert "component_scores" in result
+    assert "Large addressable market" in result["drivers"]
+    assert result["recommendation"]
+
+
+@pytest.mark.asyncio
+async def test_market_opportunity_scoring_rejects_invalid_competition(analyzer):
+    """Test opportunity scoring input validation."""
+    with pytest.raises(AnalysisError):
+        await analyzer.score_market_opportunity(
+            market="AI Safety",
+            market_size=2_000_000_000,
+            growth_rate=25,
+            competition_level="crowded",
+        )
+
+
+@pytest.mark.asyncio
 async def test_copilot_initialization(copilot):
     """Test copilot initialization."""
     assert copilot is not None
@@ -53,3 +88,16 @@ async def test_copilot_initialization(copilot):
 def test_conversation_history(copilot):
     """Test conversation history."""
     assert copilot.conversation_history == []
+
+
+def test_market_opportunity_mcp_tool_registered():
+    """Test opportunity scoring MCP tool metadata."""
+    tool = get_tool_by_name("score_market_opportunity")
+
+    assert tool["description"]
+    assert tool["inputSchema"]["required"] == [
+        "market",
+        "market_size",
+        "growth_rate",
+        "competition_level",
+    ]

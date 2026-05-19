@@ -68,6 +68,28 @@ Get competitive intelligence.
 competitors = await copilot.get_competitor_info("OpenAI")
 ```
 
+**`async score_market_opportunity(market: str, market_size: float, growth_rate: float, competition_level: str) -> dict`**
+
+Score a market opportunity using addressable market size, annual growth rate, and competitive intensity.
+
+- **Parameters:**
+  - `market` (str): Market or segment name
+  - `market_size` (float): Estimated annual addressable market size in USD
+  - `growth_rate` (float): Expected annual growth rate percentage
+  - `competition_level` (str): One of `low`, `medium`, or `high`
+
+- **Returns:** Opportunity score, rating, component scores, drivers, risks, and recommendation
+
+- **Example:**
+```python
+score = await copilot.score_market_opportunity(
+    "AI Safety",
+    market_size=2_000_000_000,
+    growth_rate=25,
+    competition_level="medium"
+)
+```
+
 ### 2. Market Analyzer
 
 #### `MarketAnalyzer`
@@ -93,6 +115,10 @@ Retrieve competitor information.
 **`async synthesize_insights(data: List[dict]) -> str`**
 
 Generate insights from market data.
+
+**`async score_market_opportunity(market: str, market_size: float, growth_rate: float, competition_level: str) -> dict`**
+
+Score market attractiveness from core market signals.
 
 ### 3. Data Models
 
@@ -167,6 +193,18 @@ Generate AI-powered insights via MCP.
 
 **Returns:** Generated insights
 
+#### `score_market_opportunity`
+
+Score market attractiveness via MCP.
+
+**Parameters:**
+- `market` (string): Market or segment name
+- `market_size` (number): Estimated annual addressable market size in USD
+- `growth_rate` (number): Expected annual growth rate percentage
+- `competition_level` (string): One of `low`, `medium`, or `high`
+
+**Returns:** Opportunity score with drivers, risks, and recommendation
+
 ## Configuration
 
 ### Environment Variables
@@ -224,6 +262,15 @@ async def main():
     # Get competitors
     competitors = await copilot.get_competitor_info("Anthropic")
     print(f"Competitors: {competitors}")
+
+    # Score opportunity
+    opportunity = await copilot.score_market_opportunity(
+        "AI Safety",
+        market_size=2_000_000_000,
+        growth_rate=25,
+        competition_level="medium"
+    )
+    print(f"Opportunity: {opportunity}")
     
     # Generate insights
     insights = await copilot.process_query(

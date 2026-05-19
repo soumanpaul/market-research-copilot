@@ -1,17 +1,16 @@
 # Market Research Copilot
+- An AI-powered market research assistant built with Model Context Protocol (MCP) and Python.
 
-An AI-powered market research assistant built with Model Context Protocol (MCP) and Python.
 
-## Features
-
+# Features
 - 📊 Market trend analysis
 - 🔍 Competitive intelligence gathering
 - 📈 Data aggregation and synthesis
 - 🤖 AI-powered insights generation
 - 🔌 MCP integration for extensibility
+- 🎯 Market opportunity scoring with size, growth, and competition signals
 
-## Project Structure
-
+# Project Structure
 ```
 market-research-copilot/
 ├── src/                      # Main application code
@@ -89,13 +88,13 @@ python -m mcp.server
 ```
 
 ## MCP Integration
-
-The Market Research Copilot exposes tools and resources via MCP:
+- The Market Research Copilot exposes tools and resources via MCP:
 
 ### Tools
 - `analyze_market` - Analyze market trends and data
 - `gather_competitors` - Gather competitive intelligence
 - `synthesize_insights` - Generate AI-powered insights
+- `score_market_opportunity` - Score market attractiveness and return drivers, risks, and recommendations
 
 ### Resources
 - `market_data` - Access aggregated market data

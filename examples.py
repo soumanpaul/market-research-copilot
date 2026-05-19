@@ -102,6 +102,22 @@ async def example_5_conversation():
         logger.info(f"Assistant: {response[:200]}...")  # Truncate for readability
 
 
+async def example_6_opportunity_scoring():
+    """Example 6: Market opportunity scoring."""
+    print("\n" + "="*60)
+    print("Example 6: Market Opportunity Scoring")
+    print("="*60)
+
+    analyzer = MarketAnalyzer()
+    score = await analyzer.score_market_opportunity(
+        market="AI Safety",
+        market_size=2_000_000_000,
+        growth_rate=25,
+        competition_level="medium",
+    )
+    logger.info(f"Opportunity Score: {score}")
+
+
 async def main():
     """Run all examples."""
     print("\n🚀 Market Research Copilot - Usage Examples\n")
@@ -112,6 +128,7 @@ async def main():
         await example_3_direct_analyzer()
         await example_4_data_models()
         await example_5_conversation()
+        await example_6_opportunity_scoring()
         
         print("\n" + "="*60)
         print("✅ All examples completed!")

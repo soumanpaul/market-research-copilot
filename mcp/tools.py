@@ -45,6 +45,33 @@ MARKET_RESEARCH_TOOLS = [
             },
             "required": ["query"]
         }
+    },
+    {
+        "name": "score_market_opportunity",
+        "description": "Score market attractiveness from size, growth, and competition level",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "market": {
+                    "type": "string",
+                    "description": "Market name or segment to score"
+                },
+                "market_size": {
+                    "type": "number",
+                    "description": "Estimated annual addressable market size in USD"
+                },
+                "growth_rate": {
+                    "type": "number",
+                    "description": "Expected annual growth rate percentage"
+                },
+                "competition_level": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high"],
+                    "description": "Current competitive intensity"
+                }
+            },
+            "required": ["market", "market_size", "growth_rate", "competition_level"]
+        }
     }
 ]
 

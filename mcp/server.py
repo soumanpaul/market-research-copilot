@@ -2,10 +2,9 @@
 
 import asyncio
 import logging
-from typing import Any, Optional
 
 from mcp.server import Server
-from mcp.types import Tool, TextContent, Resource
+from mcp.types import Resource
 
 from src.copilot import MarketResearchCopilot
 from src.utils.logger import get_logger
@@ -66,6 +65,27 @@ class MarketResearchMCPServer:
                 return response
             except Exception as e:
                 logger.error(f"Error synthesizing insights: {e}")
+                return f"Error: {str(e)}"
+
+        @self.server.call_tool()
+        async def score_market_opportunity(
+            market: str,
+            market_size: float,
+            growth_rate: float,
+            competition_level: str,
+        ) -> str:
+            """Score market attractiveness."""
+            logger.info(f"Tool called: score_market_opportunity({market})")
+            try:
+                result = await self.copilot.score_market_opportunity(
+                    market,
+                    market_size,
+                    growth_rate,
+                    competition_level,
+                )
+                return str(result)
+            except Exception as e:
+                logger.error(f"Error scoring market opportunity: {e}")
                 return f"Error: {str(e)}"
     
     def _register_resources(self) -> None:

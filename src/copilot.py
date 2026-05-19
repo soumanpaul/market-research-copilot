@@ -1,6 +1,5 @@
 """Market Research Copilot core implementation."""
 
-import asyncio
 from typing import Optional
 from anthropic import Anthropic, APIError as AnthropicAPIError, APIConnectionError, RateLimitError as AnthropicRateLimitError
 
@@ -183,6 +182,28 @@ class MarketResearchCopilot:
         except Exception as e:
             logger.error(f"Unexpected error in get_competitor_info: {e}", exc_info=True)
             raise AnalysisError(f"Failed to get competitor info: {e}") from e
+
+    async def score_market_opportunity(
+        self,
+        market: str,
+        market_size: float,
+        growth_rate: float,
+        competition_level: str,
+    ) -> dict:
+        """Score a market opportunity using size, growth, and competition signals."""
+        try:
+            logger.info(f"Scoring market opportunity: {market}")
+            return await self.analyzer.score_market_opportunity(
+                market,
+                market_size,
+                growth_rate,
+                competition_level,
+            )
+        except AnalysisError:
+            raise
+        except Exception as e:
+            logger.error(f"Unexpected error in score_market_opportunity: {e}", exc_info=True)
+            raise AnalysisError(f"Failed to score market opportunity: {e}") from e
     
     async def start_research_session(self, title: str, description: Optional[str] = None) -> int:
         """Start a new research session with persistence."""
@@ -261,4 +282,3 @@ class MarketResearchCopilot:
             
         except Exception as e:
             logger.error(f"Error closing connections: {e}")
-
