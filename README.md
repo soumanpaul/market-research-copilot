@@ -9,6 +9,7 @@
 - 🤖 AI-powered insights generation
 - 🔌 MCP integration for extensibility
 - 🎯 Market opportunity scoring with size, growth, and competition signals
+- 🧭 Industry-specific research templates for SaaS, fintech, healthcare, marketplaces, and consumer markets
 
 # Project Structure
 ```
@@ -94,6 +95,7 @@ python -m mcp.server
 - `analyze_market` - Analyze market trends and data
 - `gather_competitors` - Gather competitive intelligence
 - `synthesize_insights` - Generate AI-powered insights
+- `get_industry_template` - Generate industry-specific research plans
 - `score_market_opportunity` - Score market attractiveness and return drivers, risks, and recommendations
 
 ### Resources

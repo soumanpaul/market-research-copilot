@@ -47,6 +47,24 @@ async def test_competitor_lookup(analyzer):
 
 
 @pytest.mark.asyncio
+async def test_industry_template_generation(analyzer):
+    """Test industry-specific research template generation."""
+    template = await analyzer.get_industry_template("Software as a Service")
+
+    assert template["industry"] == "SaaS"
+    assert "Net revenue retention" in template["metrics"]
+    assert "Pricing and packaging" in template["analysis_sections"]
+    assert template["recommended_workflow"]
+
+
+@pytest.mark.asyncio
+async def test_industry_template_rejects_unknown_industry(analyzer):
+    """Test industry template input validation."""
+    with pytest.raises(AnalysisError):
+        await analyzer.get_industry_template("Aerospace")
+
+
+@pytest.mark.asyncio
 async def test_market_opportunity_scoring(analyzer):
     """Test market opportunity scoring."""
     result = await analyzer.score_market_opportunity(
@@ -101,3 +119,11 @@ def test_market_opportunity_mcp_tool_registered():
         "growth_rate",
         "competition_level",
     ]
+
+
+def test_industry_template_mcp_tool_registered():
+    """Test industry template MCP tool metadata."""
+    tool = get_tool_by_name("get_industry_template")
+
+    assert tool["description"]
+    assert tool["inputSchema"]["required"] == ["industry"]

@@ -90,6 +90,20 @@ score = await copilot.score_market_opportunity(
 )
 ```
 
+**`async get_industry_template(industry: str) -> dict`**
+
+Generate an industry-specific research template.
+
+- **Parameters:**
+  - `industry` (str): Industry name or supported alias. Supported templates include `SaaS`, `fintech`, `healthcare`, `marketplace`, and `consumer`.
+
+- **Returns:** Template with research questions, metrics, data sources, analysis sections, and workflow steps
+
+- **Example:**
+```python
+template = await copilot.get_industry_template("SaaS")
+```
+
 ### 2. Market Analyzer
 
 #### `MarketAnalyzer`
@@ -119,6 +133,10 @@ Generate insights from market data.
 **`async score_market_opportunity(market: str, market_size: float, growth_rate: float, competition_level: str) -> dict`**
 
 Score market attractiveness from core market signals.
+
+**`async get_industry_template(industry: str) -> dict`**
+
+Return a structured market research template for a supported industry.
 
 ### 3. Data Models
 
@@ -192,6 +210,15 @@ Generate AI-powered insights via MCP.
 - `query` (string): Research query
 
 **Returns:** Generated insights
+
+#### `get_industry_template`
+
+Generate an industry-specific market research template via MCP.
+
+**Parameters:**
+- `industry` (string): Industry template to build
+
+**Returns:** Research questions, metrics, data sources, analysis sections, and workflow steps
 
 #### `score_market_opportunity`
 

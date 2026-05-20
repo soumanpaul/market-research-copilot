@@ -47,6 +47,23 @@ MARKET_RESEARCH_TOOLS = [
         }
     },
     {
+        "name": "get_industry_template",
+        "description": "Generate an industry-specific market research template",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "industry": {
+                    "type": "string",
+                    "description": (
+                        "Industry template to build, such as SaaS, fintech, "
+                        "healthcare, marketplace, or consumer"
+                    )
+                }
+            },
+            "required": ["industry"]
+        }
+    },
+    {
         "name": "score_market_opportunity",
         "description": "Score market attractiveness from size, growth, and competition level",
         "inputSchema": {

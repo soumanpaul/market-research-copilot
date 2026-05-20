@@ -68,6 +68,17 @@ class MarketResearchMCPServer:
                 return f"Error: {str(e)}"
 
         @self.server.call_tool()
+        async def get_industry_template(industry: str) -> str:
+            """Generate an industry-specific research template."""
+            logger.info(f"Tool called: get_industry_template({industry})")
+            try:
+                result = await self.copilot.get_industry_template(industry)
+                return str(result)
+            except Exception as e:
+                logger.error(f"Error generating industry template: {e}")
+                return f"Error: {str(e)}"
+
+        @self.server.call_tool()
         async def score_market_opportunity(
             market: str,
             market_size: float,

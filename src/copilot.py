@@ -183,6 +183,17 @@ class MarketResearchCopilot:
             logger.error(f"Unexpected error in get_competitor_info: {e}", exc_info=True)
             raise AnalysisError(f"Failed to get competitor info: {e}") from e
 
+    async def get_industry_template(self, industry: str) -> dict:
+        """Get an industry-specific market research template."""
+        try:
+            logger.info(f"Building industry research template: {industry}")
+            return await self.analyzer.get_industry_template(industry)
+        except AnalysisError:
+            raise
+        except Exception as e:
+            logger.error(f"Unexpected error in get_industry_template: {e}", exc_info=True)
+            raise AnalysisError(f"Failed to build industry template: {e}") from e
+
     async def score_market_opportunity(
         self,
         market: str,
